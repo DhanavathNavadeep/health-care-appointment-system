@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"php.validate.executablePath": "C:\\xampp\\php\\php.exe",
+		"php.suggest.basic": false,
+		"files.associations": {
+			"*.php": "php"
+		},
+		"editor.formatOnSave": true
+	}
+}

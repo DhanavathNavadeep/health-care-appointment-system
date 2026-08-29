@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise Multi-Speciality Hospital Management System powered by Deep Technologies.">
+    <meta property="og:title" content="AI Health Assistant | Health Care Appointment System">
+    <meta property="og:description" content="Manage appointments, patient history, electronic health records, pharmacy, and billing.">
+    <title>AI Health Assistant | Health Care Appointment System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- CSS Assets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/doctor.css">
+    <link rel="stylesheet" href="assets/css/patient.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <!-- JS Assets -->
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/calendar.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/validation.js"></script>
+    
+</head>
+<body>
+    
+<div id="loading-screen" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--bg-primary); z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.3s ease;">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/images/logo.png" alt="Logo" class="me-2 brand-logo-img" style="height: 38px; width: 38px; object-fit: cover;" onerror="this.src='favicon.ico'">
+                <div>
+                    <h5 class="fw-bold mb-0 text-primary">Health Care Appointment System</h5>
+                    <small class="text-muted d-block" style="font-size: 0.7rem; font-weight: 500;">Powered by Deep Technologies</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link " href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link " href="hospitals.html">Hospitals</a></li>
+                    <li class="nav-item"><a class="nav-link " href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-outline-primary px-4" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-primary px-4 text-white" href="register.html">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    
+    <div class="container py-5" style="max-width: 800px;">
+        <h3 class="fw-bold text-primary mb-4 text-center"><i class="fas fa-robot me-2"></i>AI Symptom Checker & Health Chatbot</h3>
+        <div class="card border-0 shadow-sm p-4">
+            <div class="chat-box-container p-3 mb-3 border bg-light rounded" id="chat-messages" style="height:320px; overflow-y:auto;">
+                <div class="d-flex mb-3 gap-2 align-items-start">
+                    <div class="bg-primary text-white rounded-circle p-2 text-center" style="width: 36px; height: 36px;"><i class="fas fa-robot"></i></div>
+                    <div class="bg-white border p-3 rounded text-secondary" style="max-width: 80%;">
+                        Hello! I am your AI Health Assistant. Please describe your symptoms (e.g. "chest pain" or "child cough and fever") to receive clinical recommendations and appointment booking suggestions.
+                    </div>
+                </div>
+            </div>
+            
+            <form id="chat-form">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="form-control py-3" placeholder="Describe symptoms..." required>
+                    <button type="submit" class="btn btn-primary text-white px-4"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-white text-center py-4 mt-auto border-top w-100">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center px-4">
+            <p class="text-muted mb-0 small">&copy; 2026 Health Care Appointment System. All Rights Reserved.</p>
+            <p class="text-muted mb-0 small mt-2 mt-sm-0">
+                Powered by <strong>Deep Technologies</strong> | <span class="badge bg-secondary">Version 1.0 Enterprise</span>
+            </p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('chat-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const messagesEl = document.getElementById('chat-messages');
+            const query = inputEl.value.trim().toLowerCase();
+            
+            messagesEl.innerHTML += `
+            <div class="d-flex mb-3 gap-2 align-items-start justify-content-end">
+                <div class="bg-primary-subtle border text-primary p-3 rounded" style="max-width: 80%;">
+                    ${inputEl.value}
+                </div>
+                <div class="bg-primary-subtle text-primary rounded-circle p-2 text-center" style="width: 36px; height: 36px;"><i class="fas fa-user"></i></div>
+            </div>`;
+            
+            inputEl.value = '';
+            
+            setTimeout(() => {
+                let response = "Based on symptom details, we suggest booking an appointment with General Medicine.";
+                let link = "book-appointment.html";
+                
+                if (query.includes('chest pain')) {
+                    response = "<strong>WARNING:</strong> Chest pain can indicate critical acute cardiovascular distress. We recommend booking an emergency consultation with Dr. Sarah Smith (Cardiology) immediately.";
+                } else if (query.includes('cough') || query.includes('fever')) {
+                    response = "Based on logs (fever/cough), we suggest consulting Dr. Robert Jones (Pediatrics) or general practitioners.";
+                }
+                
+                messagesEl.innerHTML += `
+                <div class="d-flex mb-3 gap-2 align-items-start">
+                    <div class="bg-primary text-white rounded-circle p-2 text-center" style="width: 36px; height: 36px;"><i class="fas fa-robot"></i></div>
+                    <div class="bg-white border p-3 rounded text-secondary" style="max-width: 80%;">
+                        ${response}
+                        <div class="mt-2"><a href="${link}" class="btn btn-sm btn-primary text-white">Book Consult Now</a></div>
+                    </div>
+                </div>`;
+                
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            }, 800);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /doctor/
+Disallow: /patient/
+Disallow: /doctor-admin/
+Sitemap: http://localhost/sitemap.xml

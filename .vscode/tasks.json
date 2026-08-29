@@ -1,0 +1,67 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start PHP Dev Server",
+            "type": "shell",
+            "command": "C:\\xampp\\php\\php.exe",
+            "args": [
+                "-S",
+                "localhost:8000"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "detail": "Starts the built-in PHP web server at http://localhost:8000"
+        },
+        {
+            "label": "Run Reminders Scheduler",
+            "type": "shell",
+            "command": "C:\\xampp\\php\\php.exe",
+            "args": [
+                "notifications/reminders.php"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Runs the appointments reminder script to log tomorrow's alerts."
+        },
+        {
+            "label": "Composer Install",
+            "type": "shell",
+            "command": "C:\\xampp\\php\\php.exe",
+            "args": [
+                "composer.phar",
+                "install",
+                "--ignore-platform-reqs",
+                "--prefer-source"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Installs Composer dependencies ignoring platform requirements."
+        },
+        {
+            "label": "Lint project PHP files (No Vendor)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "Get-ChildItem -Recurse -Filter *.php | Where-Object { $_.FullName -notmatch '\\\\vendor\\\\' } | ForEach-Object { C:\\xampp\\php\\php.exe -l $_.FullName }"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Lints only project PHP files, skipping vendor folders."
+        }
+    ]
+}

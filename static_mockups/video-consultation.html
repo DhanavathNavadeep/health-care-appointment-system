@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Consultation - Health Care Appointment System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .consultation-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+        .jitsi-loading-screen {
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Main Content -->
+        <div id="content" class="w-100">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg top-navbar px-4 py-3 bg-white shadow-sm">
+                <div class="container-fluid">
+                    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                        <img src="assets/img/logo.jpg" alt="Logo" class="brand-logo-img" style="height: 36px; width: 36px; object-fit: contain; border-radius: 6px;">
+                        <div>
+                            <span class="navbar-brand-title d-block text-primary fw-bold" style="font-size: 1.1rem; line-height: 1.1;">Health Care Appointment System</span>
+                            <span class="navbar-brand-sub d-block text-muted" style="font-size: 0.7rem; font-weight: 500;">Powered by Deep Technologies</span>
+                        </div>
+                    </a>
+                    <div class="d-flex align-items-center gap-3">
+                        <button id="theme-toggle" class="theme-toggle-btn me-2" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+                            <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                        </button>
+                        <button onclick="exitRoom()" class="btn btn-outline-danger btn-sm"><i class="fas fa-sign-out-alt me-1"></i>Exit Consultation</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                    <div>
+                        <h2 class="fw-bold mb-1 text-primary"><i class="fas fa-video me-2"></i>Virtual Telehealth Room</h2>
+                        <p class="text-secondary mb-0">Powered by Deep Technologies Healthcare Solutions</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Video Calling screen -->
+                    <div class="col-lg-8" id="video-container-column">
+                        <div class="card border-0 shadow-sm overflow-hidden">
+                            <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-bold"><i class="fas fa-satellite-dish text-danger pulse me-2"></i>Live Video Consultation Session</h6>
+                                <span class="badge bg-success px-3 rounded-pill"><i class="fas fa-lock me-1"></i>End-to-End Encrypted</span>
+                            </div>
+                            <div class="card-body p-0 bg-black position-relative" style="height: 550px;">
+                                <div id="jitsi-container" class="w-100 h-100">
+                                    <div class="jitsi-loading-screen" id="jitsi-loading">
+                                        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <h5>Connecting WebRTC Encrypted Stream...</h5>
+                                        <p class="text-muted small">Please authorize camera and microphone when prompted by your browser.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Notes panel (Only visible for doctors) -->
+                    <div class="col-lg-4" id="clinical-notes-column">
+                        <div class="card border-0 shadow-sm h-100 d-flex flex-column p-3">
+                            <h6 class="fw-bold text-dark mb-3"><i class="fas fa-file-medical text-primary me-2"></i>Doctor Clinical Notes</h6>
+                            
+                            <div class="bg-light p-3 rounded mb-3 text-dark small border">
+                                <h6 class="fw-bold text-primary mb-2">Patient Profile Summary</h6>
+                                <div class="row g-2">
+                                    <div class="col-6"><strong>Name:</strong> <span id="patient-name">John Doe</span></div>
+                                    <div class="col-6"><strong>Appt ID:</strong> #2083</div>
+                                    <div class="col-12"><strong>Reason:</strong> Regular cardiac evaluation and blood pressure report monitoring.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 flex-grow-1">
+                                <label for="consultation-notes" class="form-label fw-semibold text-secondary">Diagnosis & Treatment Notes</label>
+                                <textarea class="form-control" id="consultation-notes" placeholder="Type symptoms, prescription drafts, clinic advice or follow-up timelines..." style="height: 250px; resize: none;"></textarea>
+                            </div>
+
+                            <button type="button" class="btn btn-success text-white w-100 py-2" id="btnSaveNotes" onclick="saveClinicalNotes()">
+                                <i class="fas fa-save me-2"></i>Save Consultation Notes
+                            </button>
+                            <div id="notes-status" class="mt-2 text-center small"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-auto py-3 bg-white border-top text-center text-muted">
+                <div class="container-fluid">
+                    <small>© 2026 Health Care Appointment System. All Rights Reserved. Powered by Deep Technologies</small>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Jquery & Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- WebRTC Jitsi API -->
+    <script src="https://meet.jit.si/external_api.js"></script>
+
+    <script>
+        // Check current session simulation
+        const params = new URLSearchParams(window.location.search);
+        const userRole = params.get('role') || localStorage.getItem('user_role') || 'doctor';
+        const appointmentId = params.get('id') || '2083';
+
+        // Adjust view based on role
+        if (userRole !== 'doctor') {
+            document.getElementById('clinical-notes-column').style.display = 'none';
+            document.getElementById('video-container-column').classList.replace('col-lg-8', 'col-lg-12');
+        }
+
+        // Apply theme variables
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
+        updateThemeIcon(storedTheme);
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (theme === 'dark') {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        function exitRoom() {
+            if (userRole === 'admin') {
+                window.location.href = 'admin/dashboard.html';
+            } else if (userRole === 'doctor') {
+                window.location.href = 'doctor/dashboard.html';
+            } else {
+                window.location.href = 'patient/dashboard.html';
+            }
+        }
+
+        // Initialize Jitsi Call Iframe
+        document.addEventListener("DOMContentLoaded", function() {
+            try {
+                const domain = 'meet.jit.si';
+                const roomName = 'DeepTech_Consult_' + appointmentId + '_secure_room_2026';
+                const options = {
+                    roomName: roomName,
+                    parentNode: document.querySelector('#jitsi-container'),
+                    width: '100%',
+                    height: '100%',
+                    userInfo: {
+                        displayName: userRole === 'doctor' ? 'Dr. Sarah Smith' : 'John Doe'
+                    },
+                    configOverwrite: {
+                        startWithAudioMuted: false,
+                        startWithVideoMuted: false,
+                        prejoinPageEnabled: false
+                    },
+                    interfaceConfigOverwrite: {
+                        SHOW_JITSI_WATERMARK: false,
+                        SHOW_WATERMARK_FOR_GUESTS: false,
+                        DEFAULT_BACKGROUND: '#000000',
+                        TOOLBAR_BUTTONS: [
+                            'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
+                            'hangup', 'chat', 'settings', 'tileview'
+                        ]
+                    }
+                };
+                
+                const api = new JitsiMeetExternalAPI(domain, options);
+                
+                api.addEventListener('videoConferenceJoined', function() {
+                    const loader = document.getElementById('jitsi-loading');
+                    if (loader) loader.style.display = 'none';
+                });
+            } catch (e) {
+                console.error("Jitsi failed to load: ", e);
+                document.getElementById('jitsi-loading').innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-triangle fa-2x mb-2"></i><br>Failed to load WebRTC engine. Please check internet connection.</span>';
+            }
+        });
+
+        // Mock Clinical Notes Save
+        function saveClinicalNotes() {
+            const btn = document.getElementById('btnSaveNotes');
+            const status = document.getElementById('notes-status');
+            const notesVal = document.getElementById('consultation-notes').value.trim();
+
+            if (notesVal === '') {
+                status.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Notes cannot be empty.</span>';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+            status.innerHTML = '';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save me-2"></i>Save Consultation Notes';
+                status.innerHTML = '<span class="text-success fw-semibold"><i class="fas fa-check-circle me-1"></i>Clinical notes saved offline!</span>';
+                
+                // Store in local storage for demonstration
+                localStorage.setItem(`consultation_notes_${appointmentId}`, notesVal);
+                setTimeout(() => { status.innerHTML = ''; }, 3000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

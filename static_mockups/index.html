@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Care Appointment System - Powered by Deep Technologies</title>
+
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .hero-banner {
+            padding: 120px 0 80px 0;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.08) 0%, rgba(16, 185, 129, 0.04) 100%);
+            position: relative;
+        }
+
+        .stats-card {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .portal-preview-card {
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            background-color: var(--bg-secondary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .portal-preview-header {
+            background-color: var(--bg-primary);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .dot-red {
+            background-color: #ef4444;
+        }
+
+        .dot-yellow {
+            background-color: #f59e0b;
+        }
+
+        .dot-green {
+            background-color: #10b981;
+        }
+
+        .emergency-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .emergency-btn:hover {
+            background-color: #dc2626;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 10px auto 0 auto;
+        }
+
+        .founder-img {
+            max-width: 250px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 5px solid var(--bg-secondary);
+        }
+
+        .navbar-brand-logo {
+            height: 36px;
+            width: 36px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .navbar-brand-title {
+            font-size: 1.15rem;
+        }
+
+        .navbar-brand-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        .preview-card {
+            max-width: 440px;
+        }
+
+        .brand-logo-small {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar fixed-top px-4 py-3 bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="assets/img/logo.jpg" alt="Logo" class="brand-logo-img navbar-brand-logo">
+                <div>
+                    <span class="navbar-brand-title d-block text-primary fw-bold">Health Care Appointment System</span>
+                    <span class="navbar-brand-sub d-block text-muted">Powered by Deep Technologies</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavbar"
+                aria-controls="landingNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="landingNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#doctors">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#hospitals">Hospitals</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#security">Security</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="theme-toggle-btn me-2" title="Toggle Light/Dark Mode"
+                        aria-label="Toggle theme">
+                        <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-outline-primary px-4">Login</a>
+                    <a href="register.html" class="btn btn-primary px-4 text-white">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-banner" id="home">
+        <div class="container pt-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-semibold"><i
+                            class="fas fa-shield-halved me-1"></i>Secure Hospital Ecosystem</span>
+                    <h1 class="display-5 fw-bold text-dark mb-3">Health Care Appointment
+                        System</h1>
+                    <p class="lead text-muted mb-4">Book appointments, connect with doctors, manage patient records, and
+                        access healthcare services through one secure platform.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-5">
+                        <a href="register.html" class="btn btn-primary btn-lg px-4 py-3 text-white"><i
+                                class="fas fa-calendar-check me-2"></i>Book Appointment</a>
+                        <a href="doctor-search.html" class="btn btn-outline-primary btn-lg px-4 py-3"><i
+                                class="fas fa-user-md me-2"></i>Find Doctors</a>
+                        <a href="tel:+914055501900" class="btn emergency-btn btn-lg px-4 py-3"><i
+                                class="fas fa-phone-volume me-2"></i>Emergency Contact</a>
+                    </div>
+
+                    <!-- Stats Counter -->
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="stats-card">
+                                <h3 class="fw-bold text-primary mb-1">12+</h3>
+                                <small class="text-secondary">Hospitals</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="stats-card">
+                                <h3 class="fw-bold text-success mb-1">48+</h3>
+                                <small class="text-secondary">Doctors</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="stats-card">
+                                <h3 class="fw-bold text-info mb-1">1,250+</h3>
+                                <small class="text-secondary">Patients</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="stats-card">
+                                <h3 class="fw-bold text-warning mb-1">3,800+</h3>
+                                <small class="text-secondary">Consultations</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card glass-panel shadow-lg border-0 p-4 mx-auto preview-card">
+                        <div class="text-center mb-4">
+                            <img src="assets/img/logo.jpg" alt="Logo" class="brand-logo-img mb-3 brand-logo-small">
+                            <h5 class="fw-bold text-primary mb-1">Centralized Gateway</h5>
+                            <small class="text-muted">Access secure doctor & hospital profiles</small>
+                        </div>
+                        <div class="d-grid gap-3">
+                            <div class="p-3 bg-light rounded d-flex align-items-start gap-3 border">
+                                <i class="fas fa-qrcode fs-3 text-primary mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Instant QR Registration</h6>
+                                    <p class="small text-muted mb-0">Scan your unique token code directly at hospital
+                                        counters to avoid queues.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-light rounded d-flex align-items-start gap-3 border">
+                                <i class="fas fa-video fs-3 text-success mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Telehealth WebRTC Rooms</h6>
+                                    <p class="small text-muted mb-0">Join HD video consult rooms instantly. No downloads
+                                        required.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-light rounded d-flex align-items-start gap-3 border">
+                                <i class="fas fa-file-shield fs-3 text-info mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Encrypted Identity Cards</h6>
+                                    <p class="small text-muted mb-0">Upload identity cards securely with robust AES-256
+                                        OpenSSL protection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Us Section -->
+    <section class="py-5 bg-white border-top" id="about">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <p>Learn more about our technology portfolio and core commitments</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-dark mb-3">Health Care Appointment System</h3>
+                    <p class="text-muted mb-4">Welcome to Health Care Appointment System, a modern healthcare management
+                        platform designed to simplify appointments, improve patient care, and streamline hospital
+                        operations. Health Care Appointment System is an advanced healthcare management solution that
+                        helps patients, doctors, hospitals, and administrators manage healthcare services efficiently.
+                        The platform provides secure appointment scheduling, digital prescriptions, online
+                        consultations, patient records management, and hospital analytics.</p>
+                    <div class="p-4 bg-light rounded border border-start-5 border-primary">
+                        <h6 class="fw-bold text-primary mb-1"><i class="fas fa-laptop-code me-2"></i>Corporate Identity
+                        </h6>
+                        <p class="small text-muted mb-0">Health Care Appointment System is an advanced healthcare
+                            management solution developed, powered, and maintained by <strong>Deep
+                                Technologies</strong>.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 rounded border h-100 bg-light">
+                                <div class="fs-1 text-primary mb-2"><i class="fas fa-bullseye"></i></div>
+                                <h5 class="fw-bold mb-2">Our Mission</h5>
+                                <p class="small text-muted mb-0">To provide accessible, secure, and technology-driven
+                                    healthcare solutions for everyone.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 rounded border h-100 bg-light">
+                                <div class="fs-1 text-success mb-2"><i class="fas fa-eye"></i></div>
+                                <h5 class="fw-bold mb-2">Our Vision</h5>
+                                <p class="small text-muted mb-0">To build a connected healthcare ecosystem where
+                                    patients and healthcare professionals can interact seamlessly.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded border bg-light">
+                                <h5 class="fw-bold text-dark mb-3"><i
+                                        class="fas fa-heart-pulse text-danger me-2"></i>Core Values</h5>
+                                <div class="row g-2 text-muted small fw-semibold">
+                                    <div class="col-sm-6"><i class="fas fa-check-circle text-success me-2"></i>Absolute
+                                        Data Privacy & Safety</div>
+                                    <div class="col-sm-6"><i
+                                            class="fas fa-check-circle text-success me-2"></i>Patient-First Access
+                                        Architecture</div>
+                                    <div class="col-sm-6"><i
+                                            class="fas fa-check-circle text-success me-2"></i>Innovation in Telehealth
+                                        Calling</div>
+                                    <div class="col-sm-6"><i
+                                            class="fas fa-check-circle text-success me-2"></i>Reliability & High
+                                        Operational Uptime</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Services Section -->
+    <section class="py-5 bg-light border-top" id="services">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Our Key Features & Services</h2>
+                <p>Simplifying patient workflows and doctor schedules through secure cloud engines</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-primary mb-3"><i class="fas fa-calendar-plus"></i></div>
+                        <h5 class="fw-bold mb-2">Online Appointment Booking</h5>
+                        <p class="text-secondary small mb-0">Browse board-certified doctors, check active slots, and
+                            reserve appointments with immediate SMS alerts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-success mb-3"><i class="fas fa-video"></i></div>
+                        <h5 class="fw-bold mb-2">Video Consultation</h5>
+                        <p class="text-secondary small mb-0">Direct one-click WebRTC consulting calls using Jitsi Meet
+                            API with embedded clinical notes panels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-info mb-3"><i class="fas fa-prescription-bottle-medical"></i></div>
+                        <h5 class="fw-bold mb-2">Digital Prescriptions</h5>
+                        <p class="text-secondary small mb-0">Capture digital e-signatures on HTML5 Canvas pads,
+                            generating verified PDF prescription lists.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-warning mb-3"><i class="fas fa-user-clock"></i></div>
+                        <h5 class="fw-bold mb-2">Doctor Scheduling</h5>
+                        <p class="text-secondary small mb-0">Advanced shift configurations, live duty status, calendar
+                            timelines, and digital attendance logs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-danger mb-3"><i class="fas fa-folder-open"></i></div>
+                        <h5 class="fw-bold mb-2">Patient Records</h5>
+                        <p class="text-secondary small mb-0">Centralized medical histories, encrypted government
+                            documents, and secure clinical records panels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                        <div class="fs-2 text-secondary mb-3"><i class="fas fa-chart-pie"></i></div>
+                        <h5 class="fw-bold mb-2">Hospital Analytics</h5>
+                        <p class="text-secondary small mb-0">Super Admin dashboards rendering revenue performance
+                            statistics and doctor attendance logs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Featured Doctors Section -->
+    <section class="py-5 bg-white border-top" id="doctors">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Featured Doctors</h2>
+                <p>Connect with top-rated medical specialists across our approved branches</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border shadow-sm h-100">
+                        <div class="bg-light text-center py-4 border-bottom">
+                            <div class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white"
+                                <span class="fs-2 fw-bold">S</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold text-dark mb-1">Dr. Sarah Smith</h5>
+                            <span class="badge bg-primary-subtle text-primary mb-2">Cardiology</span>
+                            <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Deep
+                                Technologies Hospital</p>
+                            <p class="text-secondary tiny mb-2"><i
+                                    class="fas fa-map-marker-alt text-muted me-1"></i>Madhapur, Hyderabad</p>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                                <span class="fw-bold text-success font-monospace fs-6">$150.00</span>
+                                <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border shadow-sm h-100">
+                        <div class="bg-light text-center py-4 border-bottom">
+                            <div
+                                class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white">
+                                <span class="fs-2 fw-bold">J</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold text-dark mb-1">Dr. John Patel</h5>
+                            <span class="badge bg-primary-subtle text-primary mb-2">Pediatrics</span>
+                            <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Care
+                                First Clinic</p>
+                            <p class="text-secondary tiny mb-2"><i
+                                    class="fas fa-map-marker-alt text-muted me-1"></i>Gachibowli, Rangareddy</p>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                                < class="fw-bold text-success font-monospace" style="font-size: 0.9rem;">$120.00</span>
+                                    <a href="register.html" class="btn btn-sm btn-primary text-white">Book
+                                        Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border shadow-sm h-100">
+                        <div class="bg-light text-center py-4 border-bottom">
+                            <div
+                                class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white">
+                                <span class="fs-2 fw-bold">A</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold text-dark mb-1">Dr. Amit Sharma</h5>
+                            <span class="badge bg-primary-subtle text-primary mb-2">General Medicine</span>
+                            <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Health
+                                Shield Hub</p>
+                            <p class="text-secondary tiny mb-2"><i
+                                    class="fas fa-map-marker-alt text-muted me-1"></i>Kondapur, Rangareddy</p>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                                <span class="fw-bold text-success font-monospace"
+                                    style="font-size: 0.9rem;">$100.00</span>
+                                <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border shadow-sm h-100">
+                        <div class="bg-light text-center py-4 border-bottom">
+                            <div
+                                class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white">
+                                <span class="fs-2 fw-bold">R</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold text-dark mb-1">Dr. Rupa Reddy</h5>
+                            <span class="badge bg-primary-subtle text-primary mb-2">Neurology</span>
+                            <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Apex
+                                Neurological Clinic</p>
+                            <p class="text-secondary tiny mb-2"><i
+                                    class="fas fa-map-marker-alt text-muted me-1"></i>Begumpet, Hyderabad</p>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                                <span class="fw-bold text-success font-monospace"
+                                    style="font-size: 0.9rem;">$200.00</span>
+                                <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Hospitals Section -->
+    <section class="py-5 bg-light border-top" id="hospitals">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Our Partner Hospitals</h2>
+                <p>Select branches and access clinic desks in your geographic coordinates</p>
+            </div>
+
+            <div class="row g-4">
+                <style>
+                    .partner-card-icon {
+                        width: 60px;
+                        height: 60px;
+                        background-color: rgba(0, 102, 204, 0.1);
+                    }
+
+                    .avatar-circle {
+                        width: 100px;
+                        height: 100px;
+                    }
+                </style>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border shadow-sm p-4 h-100">
+                        <div class="d-flex align-items-start gap-3">
+                            <div
+                                class="p-3 bg-primary-subtle text-primary rounded d-flex align-items-center justify-content-center partner-card-icon">
+                                <i class="fas fa-hospital fs-2 text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Deep Technologies General Hospital</h5>
+                                <span class="badge bg-success-subtle text-success mb-2">DEEP-HOSP-01</span>
+                                <p class="text-secondary small mb-2"><i
+                                        class="fas fa-map-marker-alt text-muted me-2"></i>Madhapur, Hyderabad</p>
+                                <p class="text-secondary tiny mb-0"><i class="fas fa-phone text-muted me-2"></i>555-9000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border shadow-sm p-4 h-100">
+                        <div class="d-flex align-items-start gap-3">
+                            <div
+                                class="p-3 bg-primary-subtle text-primary rounded d-flex align-items-center justify-content-center partner-card-icon">
+                                <i class="fas fa-hospital fs-2 text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Care First Clinic</h5>
+                                <span class="badge bg-success-subtle text-success mb-2">CARE-FIRST-02</span>
+                                <p class="text-secondary small mb-2"><i
+                                        class="fas fa-map-marker-alt text-muted me-2"></i>Gachibowli, Rangareddy</p>
+                                <p class="text-secondary tiny mb-0"><i class="fas fa-phone text-muted me-2"></i>555-9001
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border shadow-sm p-4 h-100">
+                        <div class="d-flex align-items-start gap-3">
+                            <div
+                                class="p-3 bg-primary-subtle text-primary rounded d-flex align-items-center justify-content-center partner-card-icon">
+                                <i class="fas fa-hospital fs-2 text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Health Shield Hub</h5>
+                                <span class="badge bg-success-subtle text-success mb-2">SHIELD-HUB-03</span>
+                                <p class="text-secondary small mb-2"><i
+                                        class="fas fa-map-marker-alt text-muted me-2"></i>Kondapur, Rangareddy</p>
+                                <p class="text-secondary tiny mb-0"><i class="fas fa-phone text-muted me-2"></i>555-9002
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Appointment System Section -->
+    <section class="py-5 bg-white border-top">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Intelligent Waiting Queue System</h2>
+                <p>Digital check-in workflow simplifying waiting areas operations</p>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="p-4 bg-light rounded border h-100">
+                        <h4 class="fw-bold text-primary mb-3"><i class="fas fa-qrcode text-success me-2"></i>QR Code
+                            Token Desk</h4>
+                        <p class="text-muted small">Every appointment booked on our system automatically creates a
+                            secure, dynamic QR token card. On arriving at the clinic counter, the receptionist scans the
+                            code from your phone using our integrated camera parser to change your status instantly.</p>
+                        <hr>
+                        <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
+                            <li><i class="fas fa-circle-check text-success me-2"></i><strong>Token Generation</strong>:
+                                Immediate numeric queues allocation.</li>
+                            <li><i class="fas fa-circle-check text-success me-2"></i><strong>Live Waiting
+                                    Board</strong>: Screens tracking 'serving' and 'called' states.</li>
+                            <li><i class="fas fa-circle-check text-success me-2"></i><strong>Zero Contact
+                                    Registration</strong>: Skip paper registrations completely.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="portal-preview-card">
+                        <div class="portal-preview-header">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <small class="text-secondary fw-semibold">Live Queue Status Monitor</small>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0 text-center">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th>Token</th>
+                                            <th>Patient Name</th>
+                                            <th>Assigned Doctor</th>
+                                            <th>Current Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="badge bg-primary fs-6 font-monospace">TKN-102</span></td>
+                                            <td>John Doe</td>
+                                            <td>Dr. Sarah Smith</td>
+                                            <td><span class="badge bg-success py-1 px-2 rounded-pill">SERVING</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="badge bg-primary fs-6 font-monospace">TKN-103</span></td>
+                                            <td>Jane Patel</td>
+                                            <td>Dr. John Patel</td>
+                                            <td><span
+                                                    class="badge bg-warning py-1 px-2 rounded-pill text-dark">CALLED</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="badge bg-primary fs-6 font-monospace">TKN-104</span></td>
+                                            <td>Robert Frost</td>
+                                            <td>Dr. Sarah Smith</td>
+                                            <td><span class="badge bg-secondary py-1 px-2 rounded-pill">WAITING</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Patient Portal Mockup Section -->
+    <section class="py-5 bg-light border-top">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Comprehensive Patient Portal</h2>
+                <p>Personalized dashboards containing prescriptions, consult history, and settings</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 order-lg-2">
+                    <h3 class="fw-bold text-dark mb-3">Self-Service Medical File</h3>
+                    <p class="text-muted small">Patients can securely log in to access a personal medical records
+                        repository. Book appointments dynamically, trace prescriptions history, and update notification
+                        settings in one panel.</p>
+                    <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                        <li><i class="fas fa-check text-primary me-2"></i><strong>Medical History</strong>: Diagnostic
+                            checklists and checkup logs.</li>
+                        <li><i class="fas fa-check text-primary me-2"></i><strong>Digital Rx Locker</strong>: Download
+                            prescription files containing verification keys.</li>
+                        <li><i class="fas fa-check text-primary me-2"></i><strong>Account Settings</strong>: Configure
+                            password options and Google OAuth links.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                    <div class="portal-preview-card shadow-lg">
+                        <div class="portal-preview-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                                <small class="text-secondary fw-semibold">Patient Portal Dashboard</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-1 text-white">Active Profile</span>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="row g-3 mb-4">
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-3 border rounded text-center bg-light">
+                                        <div class="fs-4 text-primary"><i class="fas fa-calendar-check"></i></div>
+                                        <small class="text-muted d-block mt-1">Appointments</small>
+                                        <strong class="text-dark">3 Active</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-3 border rounded text-center bg-light">
+                                        <div class="fs-4 text-success"><i class="fas fa-file-prescription"></i></div>
+                                        <small class="text-muted d-block mt-1">Prescriptions</small>
+                                        <strong class="text-dark">8 Items</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-3 border rounded text-center bg-light">
+                                        <div class="fs-4 text-info"><i class="fas fa-shield-virus"></i></div>
+                                        <small class="text-muted d-block mt-1">Verified Status</small>
+                                        <strong class="text-success">Verified</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-3 border rounded text-center bg-light">
+                                        <div class="fs-4 text-warning"><i class="fas fa-credit-card"></i></div>
+                                        <small class="text-muted d-block mt-1">Unpaid Dues</small>
+                                        <strong class="text-danger">$0.00</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border rounded">
+                                <h6 class="fw-bold text-dark mb-2"><i
+                                        class="fas fa-notes-medical text-danger me-2"></i>Recent Diagnoses</h6>
+                                <p class="small text-muted mb-0">Cardiology clinic checkup: Mild vascular hypertension.
+                                    Prescription issued for Lisinopril 10mg daily.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Doctor Dashboard Mockup Section -->
+    <section class="py-5 bg-white border-top">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Clinical Doctor Workspace</h2>
+                <p>Manage daily consults, proximity shifts, and issue digital prescriptions</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <h3 class="fw-bold text-dark mb-3">Clinical Management System</h3>
+                    <p class="text-muted small">Doctors log in to a dedicated control dashboard. Check shifts using
+                        HTML5 proximity verification, attend virtual WebRTC consultations, and write prescriptions with
+                        instant touch e-signatures.</p>
+                    <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                        <li><i class="fas fa-chevron-right text-success me-2"></i><strong>Proximity Check-in</strong>:
+                            Sign shifts using GPS proximity rules.</li>
+                        <li><i class="fas fa-chevron-right text-success me-2"></i><strong>Consultations Panel</strong>:
+                            Secure prescription pads and meeting logs.</li>
+                        <li><i class="fas fa-chevron-right text-success me-2"></i><strong>Patient Records
+                                Access</strong>: Review history files in real-time.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div class="portal-preview-card shadow-lg">
+                        <div class="portal-preview-header">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <small class="text-secondary fw-semibold">Practice Management Control Panel</small>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="border rounded p-3 mb-3 bg-light">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold text-dark mb-0"><i
+                                            class="fas fa-location-crosshairs text-primary me-2"></i>Shift Attendance
+                                        status</h6>
+                                    <span class="badge bg-success">GPS Verified</span>
+                                </div>
+                                <p class="tiny text-secondary mb-0">Check-in at: 08:52 AM | Assigned HQ Branch | Current
+                                    Proximity: 45 meters (Passed).</p>
+                            </div>
+                            <div class="border rounded p-3">
+                                <h6 class="fw-bold text-dark mb-2"><i
+                                        class="fas fa-video text-success me-2"></i>Telehealth Video Queue</h6>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small text-muted">Virtual Meeting with: John Doe (TKN-102)</span>
+                                    <button class="btn btn-sm btn-success text-white"><i
+                                            class="fas fa-play me-1"></i>Start Room</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Admin Dashboard Mockup Section -->
+    <section class="py-5 bg-light border-top">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Enterprise Administration Panel</h2>
+                <p>Bulk data management, hospital setups, approvals queue, and analytical charts</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 order-lg-2">
+                    <h3 class="fw-bold text-dark mb-3">Super Admin Operations</h3>
+                    <p class="text-muted small">Designed for healthcare networks administrators. Direct clinic and
+                        hospital registrations control, import patient listings via Excel sheets, approve doctor
+                        registrations, and audit logs.</p>
+                    <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                        <li><i class="fas fa-circle-dot text-primary me-2"></i><strong>Excel Bulk Center</strong>:
+                            Upload/download thousands of records at once.</li>
+                        <li><i class="fas fa-circle-dot text-primary me-2"></i><strong>Approvals Panel</strong>: Screen
+                            pending doctors and clinic branches.</li>
+                        <li><i class="fas fa-circle-dot text-primary me-2"></i><strong>Revenue Analytics</strong>:
+                            Performance chart visualizers per hospital.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                    <div class="portal-preview-card shadow-lg">
+                        <div class="portal-preview-header">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <small class="text-secondary fw-semibold">Super Admin Control Hub</small>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="row g-2 mb-3">
+                                <div class="col-4">
+                                    <div class="p-2 border rounded text-center" style="background-color:#f8fafc;">
+                                        <small class="text-muted d-block">Approved Hospitals</small>
+                                        <strong class="text-dark">12 Active</strong>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 border rounded text-center" style="background-color:#f8fafc;">
+                                        <small class="text-muted d-block">Doctor Licenses</small>
+                                        <strong class="text-dark">48 Active</strong>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 border rounded text-center" style="background-color:#f8fafc;">
+                                        <small class="text-muted d-block">Patient Records</small>
+                                        <strong class="text-dark">1,250 Registered</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border rounded">
+                                <h6 class="fw-bold text-dark mb-2"><i
+                                        class="fas fa-file-excel text-success me-2"></i>Excel Drag & Drop Center</h6>
+                                <div class="p-3 border-dashed rounded text-center bg-light">
+                                    <i class="fas fa-cloud-arrow-up fs-3 text-secondary mb-2"></i>
+                                    <small class="text-muted d-block">Drag & drop doctor/patient spreadsheet sheets
+                                        here</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Security Section -->
+    <section class="py-5 bg-white border-top" id="security">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Cybersecurity Architecture</h2>
+                <p>Enterprise data protection safeguarding diagnostics records</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-primary mb-2"><i class="fab fa-google"></i></div>
+                        <h6 class="fw-bold mb-1">Google OAuth Login</h6>
+                        <p class="small text-muted mb-0">Secure credential authentication and one-tap sign-ins with
+                            Google Login.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-success mb-2"><i class="fas fa-user-shield"></i></div>
+                        <h6 class="fw-bold mb-1">Google Password Manager</h6>
+                        <p class="small text-muted mb-0">Optimized styling forms supporting native autofill credentials
+                            saving.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-info mb-2"><i class="fas fa-lock"></i></div>
+                        <h6 class="fw-bold mb-1">Password Encryption</h6>
+                        <p class="small text-muted mb-0">Robust bcrypt hashes preventing directory database exploits.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-danger mb-2"><i class="fas fa-key"></i></div>
+                        <h6 class="fw-bold mb-1">Two-Factor Auth</h6>
+                        <p class="small text-muted mb-0">Secure 6-digit OTP verification codes dispatched to mobile
+                            phones.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-warning mb-2"><i class="fas fa-file-invoice"></i></div>
+                        <h6 class="fw-bold mb-1">Audit Logging</h6>
+                        <p class="small text-muted mb-0">Central log registry capturing IP addresses, browser agents,
+                            and admin tasks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-secondary mb-2"><i class="fas fa-user-check"></i></div>
+                        <h6 class="fw-bold mb-1">Aadhaar Validation</h6>
+                        <p class="small text-muted mb-0">Upload encrypted identity cards protected using OpenSSL AES-256
+                            wrapping.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-dark mb-2"><i class="fas fa-shield-virus"></i></div>
+                        <h6 class="fw-bold mb-1">CSRF & XSS Protection</h6>
+                        <p class="small text-muted mb-0">Anti-CSRF request tokens validation and HTML input sanitization
+                            checks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="p-3 border rounded h-100 text-center">
+                        <div class="fs-3 text-primary mb-2"><i class="fas fa-database"></i></div>
+                        <h6 class="fw-bold mb-1">SQL Injection Prevention</h6>
+                        <p class="small text-muted mb-0">PDO parameterized queries preventing malicious database
+                            exploits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Founder Section -->
+    <section class="py-5 bg-light border-top">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Corporate Leadership</h2>
+                <p>Visionary directors guiding our digital health systems</p>
+            </div>
+
+            <div class="row align-items-center g-5 justify-content-center">
+                <div class="col-md-4 text-center">
+                    <img src="uploads/founder_avatar.png" alt="Founder Navadeep Dhanavath" class="founder-img mb-3">
+                    <h5 class="fw-bold text-dark mb-1">Navadeep Dhanavath</h5>
+                    <small class="text-muted d-block fw-semibold mb-2">Founder & CTO - Deep Technologies</small>
+                </div>
+                <div class="col-md-8 col-lg-7">
+                    <div class="p-4 bg-white rounded border shadow-sm">
+                        <h5 class="fw-bold text-primary mb-3"><i class="fas fa-quote-left me-2"></i>Executive Message
+                        </h5>
+                        <p class="text-muted small fst-italic">"Our focus is to empower clinical ecosystems by
+                            eliminating manual overhead and delivering absolute data integrity to clinicians and
+                            patients worldwide."</p>
+                        <hr>
+                        <h6 class="fw-bold text-dark mb-2">Company Story & Architecture</h6>
+                        <p class="text-secondary small mb-0">Navadeep Dhanavath is an engineering pioneer and startup
+                            architect specializing in healthcare software automation, high-performance database design,
+                            and cryptographically secure document processing infrastructures. Under his visionary
+                            guidance, Deep Technologies builds next-generation platforms helping patients, doctors, and
+                            enterprises coordinate seamlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Contact Section -->
+    <section class="py-5 bg-white border-top" id="contact">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Reach out to our support desk for technical setup and corporate enquiries</p>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <h4 class="fw-bold text-primary mb-4"><i class="fas fa-address-book me-2"></i>Get In Touch</h4>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="fs-4 text-primary"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Corporate HQ</h6>
+                                <p class="small text-muted mb-0">Tech District, Madhapur, Hyderabad, Telangana, 500081,
+                                    India</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="fs-4 text-success"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Support Email</h6>
+                                <p class="small text-muted mb-0"><a href="mailto:support@deeptechnologies.com"
+                                        class="text-decoration-none">support@deeptechnologies.com</a></p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="fs-4 text-info"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Contact Phone</h6>
+                                <p class="small text-muted mb-0">+91 40 5550 1900</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Google Maps Mockup -->
+                    <div class="border rounded overflow-hidden mt-4 shadow-2xs" style="height: 180px;">
+                        <div
+                            class="bg-light h-100 d-flex flex-column align-items-center justify-content-center text-center p-3">
+                            <i class="fas fa-map-location-dot fs-1 text-secondary mb-2"></i>
+                            <strong class="small text-dark">Google Maps Directory Mockup</strong>
+                            <span class="tiny text-muted mt-1">Tech District, Madhapur, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="p-4 bg-light rounded border shadow-sm">
+                        <h4 class="fw-bold text-primary mb-3">Enquiry Form</h4>
+                        <form action="#" method="POST"
+                            onsubmit="event.preventDefault(); alert('Thank you for contacting us! We will get back to you shortly.');">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small">First Name</label>
+                                    <input type="text" class="form-control" placeholder="e.g. John" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="e.g. john@gmail.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small">Message/Enquiry</label>
+                                    <textarea class="form-control" rows="4" placeholder="Describe your inquiry..."
+                                        required></textarea>
+                                </div>
+                                <div class="col-12 d-grid">
+                                    <button type="submit" class="btn btn-primary text-white"><i
+                                            class="fas fa-paper-plane me-2"></i>Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-5 bg-dark text-white-50 border-top text-center">
+        <div class="container">
+            <div class="mb-4">
+                <a href="#about" class="text-white-50 mx-2 small text-decoration-none">About</a> |
+                <a href="#services" class="text-white-50 mx-2 small text-decoration-none">Services</a> |
+                <a href="#doctors" class="text-white-50 mx-2 small text-decoration-none">Doctors</a> |
+                <a href="#hospitals" class="text-white-50 mx-2 small text-decoration-none">Hospitals</a> |
+                <a href="#security" class="text-white-50 mx-2 small text-decoration-none">Security</a> |
+                <a href="#contact" class="text-white-50 mx-2 small text-decoration-none">Contact Us</a>
+            </div>
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                <img src="assets/img/logo.jpg" alt="Logo" class="footer-logo"
+                    style="height: 24px; width: 24px; object-fit: contain; border-radius: 4px;">
+                <span class="text-white small">&copy; 2026 Health Care Appointment System. All Rights Reserved.</span>
+            </div>
+            <div class="text-white small mb-1">Powered by <strong>Deep Technologies</strong></div>
+            <div class="text-white-50 tiny mb-3" style="font-size: 0.75rem;">Developed and Maintained by <strong>Deep
+                    Technologies</strong>. Delivering Secure, Reliable, and Innovative Healthcare Solutions.</div>
+            <hr class="border-secondary my-3" style="max-width: 800px; margin: 0 auto;">
+            <div class="text-white-50 tiny"
+                style="font-size: 0.7rem; max-width: 800px; margin: 0 auto; line-height: 1.4;">All content, software,
+                design elements, and system architecture of Health Care Appointment System are protected. Unauthorized
+                copying, modification, or redistribution is prohibited.</div>
+        </div>
+    </footer>
+
+    <!-- jQuery and Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Client Side Light/Dark Mode Switcher -->
+    <script>
+        $(document).ready(function () {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            setTheme(currentTheme);
+
+            $('#theme-toggle').on('click', function () {
+                let theme = document.documentElement.getAttribute('data-theme');
+                let newTheme = (theme === 'dark') ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+
+            function setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+                const icon = $('#theme-toggle-icon');
+                if (theme === 'dark') {
+                    icon.removeClass('fa-moon').addClass('fa-sun');
+                } else {
+                    icon.removeClass('fa-sun').addClass('fa-moon');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

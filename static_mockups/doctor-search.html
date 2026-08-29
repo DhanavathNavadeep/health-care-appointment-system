@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Doctors - Health Care Appointment System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .search-box {
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar px-4 py-3 bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold d-flex align-items-center gap-2" href="index.html">
+                <img src="assets/img/logo.jpg" alt="Logo" class="brand-logo-img" style="height: 32px; width: 32px; object-fit: contain; border-radius: 4px;">
+                <span>Health Care Appointment System</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="login.html" class="btn btn-outline-primary px-4">Login</a>
+                <a href="register.html" class="btn btn-primary px-4 text-white">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 py-2">
+        <div class="section-header mb-4">
+            <h2>Find Certified Medical Specialists</h2>
+            <p>Search doctors, inspect consultation fees, and schedule visits instantly</p>
+        </div>
+
+        <!-- Search box panel -->
+        <div class="card p-4 search-box shadow-sm mb-4">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label small text-secondary">Search Name or Specialization</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control border-start-0" id="search-query" placeholder="e.g. Sarah / Cardiology" onkeyup="filterDoctors()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small text-secondary">Clinic / Hospital Branch</label>
+                    <select class="form-select" id="search-location" onchange="filterDoctors()">
+                        <option value="">All Branches</option>
+                        <option value="deep">Deep Technologies Hospital</option>
+                        <option value="care">Care First Clinic</option>
+                        <option value="shield">Health Shield Hub</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-primary w-100 text-white" onclick="resetFilters()"><i class="fas fa-undo me-2"></i>Reset Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search results grid -->
+        <div class="row g-4" id="doctors-grid">
+            <!-- Doctor Card 1 -->
+            <div class="col-md-6 col-lg-3 doc-item" data-name="sarah smith cardiology" data-branch="deep">
+                <div class="card border shadow-sm h-100">
+                    <div class="bg-light text-center py-4 border-bottom">
+                        <div class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white" style="width: 100px; height: 100px;">
+                            <span class="fs-2 fw-bold">S</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-1">Dr. Sarah Smith</h5>
+                        <span class="badge bg-primary-subtle text-primary mb-2">Cardiology</span>
+                        <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Deep Technologies Hospital</p>
+                        <p class="text-secondary tiny mb-2"><i class="fas fa-map-marker-alt text-muted me-1"></i>Madhapur, Hyderabad</p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                            <span class="fw-bold text-success font-monospace" style="font-size: 0.9rem;">$150.00</span>
+                            <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Card 2 -->
+            <div class="col-md-6 col-lg-3 doc-item" data-name="john patel pediatrics" data-branch="care">
+                <div class="card border shadow-sm h-100">
+                    <div class="bg-light text-center py-4 border-bottom">
+                        <div class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white" style="width: 100px; height: 100px;">
+                            <span class="fs-2 fw-bold">J</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-1">Dr. John Patel</h5>
+                        <span class="badge bg-primary-subtle text-primary mb-2">Pediatrics</span>
+                        <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Care First Clinic</p>
+                        <p class="text-secondary tiny mb-2"><i class="fas fa-map-marker-alt text-muted me-1"></i>Gachibowli, Rangareddy</p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                            <span class="fw-bold text-success font-monospace" style="font-size: 0.9rem;">$120.00</span>
+                            <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Card 3 -->
+            <div class="col-md-6 col-lg-3 doc-item" data-name="amit sharma general medicine" data-branch="shield">
+                <div class="card border shadow-sm h-100">
+                    <div class="bg-light text-center py-4 border-bottom">
+                        <div class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white" style="width: 100px; height: 100px;">
+                            <span class="fs-2 fw-bold">A</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-1">Dr. Amit Sharma</h5>
+                        <span class="badge bg-primary-subtle text-primary mb-2">General Medicine</span>
+                        <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Health Shield Hub</p>
+                        <p class="text-secondary tiny mb-2"><i class="fas fa-map-marker-alt text-muted me-1"></i>Kondapur, Rangareddy</p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                            <span class="fw-bold text-success font-monospace" style="font-size: 0.9rem;">$100.00</span>
+                            <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Card 4 -->
+            <div class="col-md-6 col-lg-3 doc-item" data-name="rupa reddy neurology" data-branch="deep">
+                <div class="card border shadow-sm h-100">
+                    <div class="bg-light text-center py-4 border-bottom">
+                        <div class="avatar-circle rounded-circle border overflow-hidden d-flex align-items-center justify-content-center mx-auto bg-primary text-white" style="width: 100px; height: 100px;">
+                            <span class="fs-2 fw-bold">R</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold text-dark mb-1">Dr. Rupa Reddy</h5>
+                        <span class="badge bg-primary-subtle text-primary mb-2">Neurology</span>
+                        <p class="text-secondary tiny mb-1"><i class="fas fa-hospital text-muted me-1"></i>Apex Neurological Clinic</p>
+                        <p class="text-secondary tiny mb-2"><i class="fas fa-map-marker-alt text-muted me-1"></i>Begumpet, Hyderabad</p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                            <span class="fw-bold text-success font-monospace" style="font-size: 0.9rem;">$200.00</span>
+                            <a href="register.html" class="btn btn-sm btn-primary text-white">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="no-doctors-alert" class="alert alert-warning text-center d-none mt-4">
+            <i class="fas fa-exclamation-triangle me-2"></i>No certified doctors match your search filters. Try a different term or branch.
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark text-white-50 text-center border-top mt-5">
+        <div class="container">
+            <div class="mb-3">
+                <a href="about-us.html" class="text-white-50 mx-2 small text-decoration-none">About Us</a> | 
+                <a href="services.html" class="text-white-50 mx-2 small text-decoration-none">Services</a> | 
+                <a href="contact-us.html" class="text-white-50 mx-2 small text-decoration-none">Contact Us</a> | 
+                <a href="privacy-policy.html" class="text-white-50 mx-2 small text-decoration-none">Privacy Policy</a> | 
+                <a href="terms.html" class="text-white-50 mx-2 small text-decoration-none">Terms of Service</a>
+            </div>
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                <img src="assets/img/logo.jpg" alt="Logo" class="footer-logo" style="height: 24px; width: 24px; object-fit: contain; border-radius: 4px;">
+                <span class="text-white small">&copy; 2026 Health Care Appointment System. All Rights Reserved.</span>
+            </div>
+            <small class="d-block text-white mb-1">Powered by Deep Technologies | Founder: Navadeep Dhanavath</small>
+            <small class="d-block text-white-50 tiny" style="font-size: 0.75rem;">Developed and Maintained by Deep Technologies. Delivering Secure, Reliable, and Innovative Healthcare Solutions.</small>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
+
+        function filterDoctors() {
+            const query = $('#search-query').val().toLowerCase().trim();
+            const location = $('#search-location').val();
+            let visibleCount = 0;
+
+            $('.doc-item').each(function() {
+                const docName = $(this).attr('data-name');
+                const docBranch = $(this).attr('data-branch');
+
+                const matchesQuery = query === "" || docName.includes(query);
+                const matchesBranch = location === "" || docBranch === location;
+
+                if (matchesQuery && matchesBranch) {
+                    $(this).removeClass('d-none');
+                    visibleCount++;
+                } else {
+                    $(this).addClass('d-none');
+                }
+            });
+
+            if (visibleCount === 0) {
+                $('#no-doctors-alert').removeClass('d-none');
+            } else {
+                $('#no-doctors-alert').addClass('d-none');
+            }
+        }
+
+        function resetFilters() {
+            $('#search-query').val("");
+            $('#search-location').val("");
+            $('.doc-item').removeClass('d-none');
+            $('#no-doctors-alert').addClass('d-none');
+        }
+    </script>
+</body>
+</html>

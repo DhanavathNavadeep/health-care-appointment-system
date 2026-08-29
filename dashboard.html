@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Routing Dashboard | Health Care Appointment System</title>
+    <script src="assets/js/db.js"></script>
+    <script>
+        const session = db.getSession();
+        if (!session) {
+            window.location.href = 'login.html';
+        } else {
+            if (session.role === 'admin') window.location.href = 'admin/dashboard.html';
+            else if (session.role === 'doctor_admin') window.location.href = 'doctor-admin/dashboard.html';
+            else if (session.role === 'doctor') window.location.href = 'doctor/dashboard.html';
+            else if (session.role === 'patient') window.location.href = 'patient/dashboard.html';
+            else window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body class="bg-light">
+    <div style="display:flex; justify-content:center; align-items:center; height:100vh; font-family:sans-serif; color:#666;">
+        <div>
+            <h3>Redirecting to your dashboard...</h3>
+            <p>Please wait a moment.</p>
+        </div>
+    </div>
+</body>
+</html>

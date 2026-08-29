@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Health Care Appointment System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body>
+    <div class="wrapper">
+        
+<nav id="sidebar">
+    <div class="sidebar-header py-4 px-3">
+        <div class="d-flex align-items-center gap-2">
+            <img src="../assets/img/logo.jpg" alt="Logo" class="brand-logo-img" style="height: 42px; width: 42px; object-fit: contain; border-radius: 6px;">
+            <div>
+                <span class="sidebar-logo-text d-block text-wrap" style="font-size: 0.95rem; line-height: 1.2; font-weight: 700; color: #ffffff;">Health Care Appointment System</span>
+                <span class="sidebar-logo-sub" style="font-size: 0.7rem; color: #94a3b8; display: block; margin-top: 2px;">Powered by Deep Technologies</span>
+            </div>
+        </div>
+    </div>
+    <ul class="list-unstyled components">
+        <li><a href="dashboard.html"><i class="fas fa-columns"></i> Dashboard</a></li>
+        <li><a href="appointment-calendar.html"><i class="fas fa-calendar-plus"></i> Book Appointment</a></li>
+        <li><a href="../doctor-search.html"><i class="fas fa-search-plus"></i> Search Doctors</a></li>
+        <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
+        <li><a href="medical-history.html"><i class="fas fa-notes-medical"></i> Medical History</a></li>
+        <li><a href="prescriptions.html"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
+        <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+        <li><a href="verification.html"><i class="fas fa-id-card"></i> Verify Identity</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        <li class="mt-4 border-top border-secondary pt-3">
+            <a href="../logout.html" class="text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <div id="content">
+            
+    <!-- Topbar -->
+    <nav class="navbar navbar-expand-lg top-navbar px-4 py-3 bg-white shadow-sm w-100">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-outline-primary me-3 d-lg-none" onclick="toggleSidebar()">
+                    <i class="fas fa-align-left"></i>
+                </button>
+                <span class="h5 mb-0 fw-bold text-dark d-none d-sm-inline-block">OPD Healthcare Portal</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn me-2" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+                    <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                </button>
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill"><i class="fas fa-user-circle me-1"></i>John Doe (Patient Portal)</span>
+            </div>
+        </div>
+    </nav>
+    
+            <div class="container-fluid p-4">
+                <h2 class="fw-bold mb-1 text-primary">Patient Care Dashboard</h2>
+                <p class="text-secondary mb-4">Smart Healthcare. Simplified. | Welcome back, John Doe</p>
+
+                <div class="row g-4">
+                    <!-- Next Appointment -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 shadow-sm border-0 h-100">
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill w-fit mb-3"><i class="fas fa-satellite-dish me-1"></i>Next Consultation Session</span>
+                            <h4 class="fw-bold text-dark mb-1">Dr. Sarah Smith</h4>
+                            <p class="text-secondary small mb-2"><i class="fas fa-hospital me-1"></i>Deep Technologies Hospital | Cardiology</p>
+                            <hr>
+                            <p class="mb-3"><strong>Scheduled slot:</strong> Today, 09:30 AM (Video Call)</p>
+                            <div class="d-flex gap-2">
+                                <a href="../video-consultation.html?role=patient&id=2083" class="btn btn-primary text-white w-100 py-2"><i class="fas fa-video me-1"></i>Join Video Call Room</a>
+                                <a href="appointment-qr.html" class="btn btn-outline-success w-100 py-2"><i class="fas fa-qrcode me-1"></i>Get Check-In QR</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Queue Status -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 shadow-sm border-0 h-100 text-center d-flex flex-column justify-content-center">
+                            <span class="text-muted small text-uppercase fw-bold mb-2">Live Queue Progress</span>
+                            <div class="display-3 fw-bold text-danger font-monospace mb-1">2</div>
+                            <h6 class="fw-bold text-dark mb-1">Patients Ahead of You</h6>
+                            <p class="text-secondary small px-3">We recommend checking in via QR at the lobby or clicking join room when the doctor becomes called active.</p>
+                            <a href="../queue-display.html" class="btn btn-sm btn-outline-secondary w-fit mx-auto mt-2"><i class="fas fa-external-link-alt me-1"></i>Open Lobby Queue Board</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+    <!-- Footer -->
+    <footer class="py-3 bg-white border-top text-center text-muted mt-auto">
+        <div class="container-fluid">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-4">
+                <small class="mb-1 mb-md-0">© 2026 Health Care Appointment System. All Rights Reserved.</small>
+                <small class="fw-semibold">Powered by Deep Technologies</small>
+            </div>
+        </div>
+    </footer>
+
+        </div>
+    </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Global theme and menu sync -->
+    <script>
+        // Sync light/dark theme
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
+        updateThemeIcon(storedTheme);
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) {
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Active page menu marker
+        $(document).ready(function() {
+            const currentFile = window.location.pathname.split('/').pop();
+            $('#sidebar ul li a').each(function() {
+                const linkHref = $(this).attr('href');
+                if (linkHref === currentFile) {
+                    $(this).parent().addClass('active');
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>

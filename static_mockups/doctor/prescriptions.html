@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Creator | Health Care Appointment System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body>
+    <div class="wrapper">
+        
+<nav id="sidebar">
+    <div class="sidebar-header py-4 px-3">
+        <div class="d-flex align-items-center gap-2">
+            <img src="../assets/img/logo.jpg" alt="Logo" class="brand-logo-img" style="height: 42px; width: 42px; object-fit: contain; border-radius: 6px;">
+            <div>
+                <span class="sidebar-logo-text d-block text-wrap" style="font-size: 0.95rem; line-height: 1.2; font-weight: 700; color: #ffffff;">Health Care Appointment System</span>
+                <span class="sidebar-logo-sub" style="font-size: 0.7rem; color: #94a3b8; display: block; margin-top: 2px;">Powered by Deep Technologies</span>
+            </div>
+        </div>
+    </div>
+    <ul class="list-unstyled components">
+        <li><a href="dashboard.html"><i class="fas fa-columns"></i> Dashboard</a></li>
+        <li><a href="attendance.html"><i class="fas fa-clock"></i> Proximity Attendance</a></li>
+        <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+        <li><a href="appointment-calendar.html"><i class="fas fa-calendar-alt"></i> Calendar View</a></li>
+        <li><a href="patients.html"><i class="fas fa-user-injured"></i> Patients List</a></li>
+        <li><a href="prescriptions.html"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
+        <li><a href="profile.html"><i class="fas fa-user-md"></i> Practice Profile</a></li>
+        <li><a href="../patient/verification.html"><i class="fas fa-id-card"></i> Verify License</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        <li class="mt-4 border-top border-secondary pt-3">
+            <a href="../logout.html" class="text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <div id="content">
+            
+    <!-- Topbar -->
+    <nav class="navbar navbar-expand-lg top-navbar px-4 py-3 bg-white shadow-sm w-100">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-outline-primary me-3 d-lg-none" onclick="toggleSidebar()">
+                    <i class="fas fa-align-left"></i>
+                </button>
+                <span class="h5 mb-0 fw-bold text-dark d-none d-sm-inline-block">OPD Healthcare Portal</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn me-2" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+                    <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                </button>
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill"><i class="fas fa-user-circle me-1"></i>Dr. Sarah Smith (Doctor Portal)</span>
+            </div>
+        </div>
+    </nav>
+    
+            <div class="container-fluid p-4">
+                <h2 class="fw-bold mb-1 text-primary">Interactive Rx Prescription Creator</h2>
+                <p class="text-secondary mb-4">Write clinical diagnostic reports and draw signature electronically.</p>
+
+                <div class="row g-4">
+                    <!-- Form entry -->
+                    <div class="col-lg-7">
+                        <div class="card p-4 shadow-sm border-0">
+                            <h5 class="fw-bold text-dark mb-3">Compose New Rx</h5>
+                            <form id="rx-form" onsubmit="generatePDFReceipt(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Patient Selection</label>
+                                    <select class="form-select" id="rx-patient" required>
+                                        <option value="John Doe">John Doe</option>
+                                        <option value="Alice Geller">Alice Geller</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Diagnosis & Findings</label>
+                                    <input type="text" class="form-control" id="rx-diagnosis" placeholder="e.g. Chronic Hypertension" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Medicines & Dosage Schedule</label>
+                                    <textarea class="form-control" id="rx-medicines" placeholder="e.g. Tab. Amlodipine 5mg - Once daily morning after food (15 days)" style="height: 100px;" required></textarea>
+                                </div>
+
+                                <!-- Signature Canvas -->
+                                <div class="mb-3">
+                                    <label class="form-label d-flex justify-content-between align-items-center">
+                                        <span>Signature Drawing Pad</span>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="clearSignature()"><small>Clear Drawing</small></button>
+                                    </label>
+                                    <canvas id="sig-canvas" width="400" height="120" style="border: 2px dashed var(--border-color); border-radius: 8px; cursor: crosshair; background: #fafafa;"></canvas>
+                                </div>
+
+                                <button type="submit" class="btn btn-success text-white w-100 py-2"><i class="fas fa-file-pdf me-2"></i>Generate PDF Prescription</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- PDF Preview output mockup -->
+                    <div class="col-lg-5">
+                        <div class="card p-4 shadow-sm border-0 h-100 d-flex flex-column" id="preview-card">
+                            <h5 class="fw-bold text-dark mb-3">Interactive Rx Preview</h5>
+                            <div class="bg-light p-4 rounded text-center border h-100 d-flex flex-column justify-content-center" id="pdf-view">
+                                <i class="fas fa-file-medical text-muted fa-4x mb-3 animate-pulse"></i>
+                                <h5>Ready to Compile Rx</h5>
+                                <p class="text-secondary small">Fill out the compose form, sign on the signature board, and hit Compile to generate a downloadable medical prescription slip.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+    <!-- Footer -->
+    <footer class="py-3 bg-white border-top text-center text-muted mt-auto">
+        <div class="container-fluid">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-4">
+                <small class="mb-1 mb-md-0">© 2026 Health Care Appointment System. All Rights Reserved.</small>
+                <small class="fw-semibold">Powered by Deep Technologies</small>
+            </div>
+        </div>
+    </footer>
+
+        </div>
+    </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Global theme and menu sync -->
+    <script>
+        // Sync light/dark theme
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
+        updateThemeIcon(storedTheme);
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) {
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Active page menu marker
+        $(document).ready(function() {
+            const currentFile = window.location.pathname.split('/').pop();
+            $('#sidebar ul li a').each(function() {
+                const linkHref = $(this).attr('href');
+                if (linkHref === currentFile) {
+                    $(this).parent().addClass('active');
+                }
+            });
+        });
+    </script>
+    
+    <script>
+        // Signature Board Drawing Logic
+        let canvas, ctx, drawing = false;
+        
+        $(document).ready(function() {
+            canvas = document.getElementById('sig-canvas');
+            ctx = canvas.getContext('2d');
+            ctx.strokeStyle = '#0066cc';
+            ctx.lineWidth = 2.5;
+
+            // Touch & Mouse bindings
+            canvas.addEventListener('mousedown', (e) => { drawing = true; draw(e); });
+            canvas.addEventListener('mouseup', () => { drawing = false; ctx.beginPath(); });
+            canvas.addEventListener('mousemove', draw);
+
+            canvas.addEventListener('touchstart', (e) => { drawing = true; draw(e.touches[0]); });
+            canvas.addEventListener('touchend', () => { drawing = false; ctx.beginPath(); });
+            canvas.addEventListener('touchmove', (e) => { draw(e.touches[0]); e.preventDefault(); });
+        });
+
+        function draw(e) {
+            if (!drawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function generatePDFReceipt(e) {
+            e.preventDefault();
+            const patient = document.getElementById('rx-patient').value;
+            const diagnosis = document.getElementById('rx-diagnosis').value;
+            const medicines = document.getElementById('rx-medicines').value;
+            const signatureImg = canvas.toDataURL(); // canvas drawn signature
+
+            const pdfView = document.getElementById('pdf-view');
+            pdfView.className = 'p-3 border rounded bg-white text-dark text-start h-100';
+            pdfView.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                    <div>
+                        <h6 class="fw-bold mb-0 text-primary">Health Care Appointment System</h6>
+                        <small class="text-muted text-uppercase" style="font-size: 8px;">Powered by Deep Technologies</small>
+                    </div>
+                    <span class="badge bg-success-subtle text-success">Rx Prescription</span>
+                </div>
+                <div class="small mb-3">
+                    <p class="mb-1"><strong>Doctor:</strong> Dr. Sarah Smith (Cardiology)</p>
+                    <p class="mb-1"><strong>Patient:</strong> \${patient}</p>
+                    <p class="mb-1"><strong>Date:</strong> \${new Date().toLocaleDateString()}</p>
+                </div>
+                <hr>
+                <div class="small mb-3">
+                    <h6 class="fw-bold text-danger">Diagnosis:</h6>
+                    <p class="mb-2 font-monospace">\${diagnosis}</p>
+                    <h6 class="fw-bold text-success">Medicines & Dosage Instructions:</h6>
+                    <p class="mb-2 text-wrap font-monospace" style="white-space: pre-line;">\${medicines}</p>
+                </div>
+                <div class="mt-auto border-top pt-2">
+                    <small class="text-muted d-block mb-1 text-uppercase" style="font-size: 8px;">Doctor Authentication Sign:</small>
+                    <img src="\${signatureImg}" style="height: 45px; object-fit: contain;" alt="Doctor Signature">
+                </div>
+                <button class="btn btn-sm btn-primary text-white w-100 mt-3" onclick="window.print()"><i class="fas fa-print me-1"></i>Download/Print PDF</button>
+            `;
+        }
+    </script>
+</body>
+</html>

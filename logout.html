@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logout | Health Care Appointment System</title>
+    <script src="assets/js/db.js"></script>
+    <script>
+        db.logout();
+        setTimeout(function() {
+            window.location.href = 'login.html';
+        }, 1000);
+    </script>
+</head>
+<body class="bg-light text-center">
+    <div style="display:flex; justify-content:center; align-items:center; height:100vh; font-family:sans-serif; color:#666;">
+        <div>
+            <h3>Logging out...</h3>
+            <p>Securing your session and redirecting you to the login screen.</p>
+        </div>
+    </div>
+</body>
+</html>

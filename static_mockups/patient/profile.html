@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | Health Care Appointment System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body>
+    <div class="wrapper">
+        
+<nav id="sidebar">
+    <div class="sidebar-header py-4 px-3">
+        <div class="d-flex align-items-center gap-2">
+            <img src="../assets/img/logo.jpg" alt="Logo" class="brand-logo-img" style="height: 42px; width: 42px; object-fit: contain; border-radius: 6px;">
+            <div>
+                <span class="sidebar-logo-text d-block text-wrap" style="font-size: 0.95rem; line-height: 1.2; font-weight: 700; color: #ffffff;">Health Care Appointment System</span>
+                <span class="sidebar-logo-sub" style="font-size: 0.7rem; color: #94a3b8; display: block; margin-top: 2px;">Powered by Deep Technologies</span>
+            </div>
+        </div>
+    </div>
+    <ul class="list-unstyled components">
+        <li><a href="dashboard.html"><i class="fas fa-columns"></i> Dashboard</a></li>
+        <li><a href="appointment-calendar.html"><i class="fas fa-calendar-plus"></i> Book Appointment</a></li>
+        <li><a href="../doctor-search.html"><i class="fas fa-search-plus"></i> Search Doctors</a></li>
+        <li><a href="appointments.html"><i class="fas fa-calendar-check"></i> My Appointments</a></li>
+        <li><a href="medical-history.html"><i class="fas fa-notes-medical"></i> Medical History</a></li>
+        <li><a href="prescriptions.html"><i class="fas fa-prescription-bottle-medical"></i> Prescriptions</a></li>
+        <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+        <li><a href="verification.html"><i class="fas fa-id-card"></i> Verify Identity</a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        <li class="mt-4 border-top border-secondary pt-3">
+            <a href="../logout.html" class="text-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</nav>
+
+        <div id="content">
+            
+    <!-- Topbar -->
+    <nav class="navbar navbar-expand-lg top-navbar px-4 py-3 bg-white shadow-sm w-100">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse" class="btn btn-outline-primary me-3 d-lg-none" onclick="toggleSidebar()">
+                    <i class="fas fa-align-left"></i>
+                </button>
+                <span class="h5 mb-0 fw-bold text-dark d-none d-sm-inline-block">OPD Healthcare Portal</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn me-2" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+                    <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                </button>
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill"><i class="fas fa-user-circle me-1"></i>John Doe (Patient Portal)</span>
+            </div>
+        </div>
+    </nav>
+    
+            <div class="container-fluid p-4">
+                <h2 class="fw-bold mb-1 text-primary">Personal Demographic Registry</h2>
+                <p class="text-secondary mb-4">Verify registered mobile, age, gender, and contact parameters.</p>
+
+                <div class="card p-4 shadow-sm border-0 max-width-600">
+                    <form onsubmit="saveProfile(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="John Doe" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Registered Mobile</label>
+                            <input type="text" class="form-control" value="555-1111" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="john.doe@deeptech.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Allergies / Critical Symptoms</label>
+                            <input type="text" class="form-control" value="None known">
+                        </div>
+                        <button type="submit" class="btn btn-primary text-white w-100 py-2"><i class="fas fa-save me-1"></i>Save Profile Credentials</button>
+                    </form>
+                </div>
+            </div>
+            
+    <!-- Footer -->
+    <footer class="py-3 bg-white border-top text-center text-muted mt-auto">
+        <div class="container-fluid">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-4">
+                <small class="mb-1 mb-md-0">© 2026 Health Care Appointment System. All Rights Reserved.</small>
+                <small class="fw-semibold">Powered by Deep Technologies</small>
+            </div>
+        </div>
+    </footer>
+
+        </div>
+    </div>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Global theme and menu sync -->
+    <script>
+        // Sync light/dark theme
+        const storedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', storedTheme);
+        updateThemeIcon(storedTheme);
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (icon) {
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Active page menu marker
+        $(document).ready(function() {
+            const currentFile = window.location.pathname.split('/').pop();
+            $('#sidebar ul li a').each(function() {
+                const linkHref = $(this).attr('href');
+                if (linkHref === currentFile) {
+                    $(this).parent().addClass('active');
+                }
+            });
+        });
+    </script>
+    
+    <script>
+        function saveProfile(e) {
+            e.preventDefault();
+            alert("Patient credentials updated successfully!");
+        }
+    </script>
+</body>
+</html>

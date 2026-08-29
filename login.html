@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Health Care Appointment System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <script src="assets/js/db.js"></script>
+
+    <style>
+
+body{
+    background:linear-gradient(135deg,#0d6efd,#20c997);
+    font-family:'Segoe UI',sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card{
+    max-width:450px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    overflow:hidden;
+    width: 100%;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+    background-color: #fff;
+    padding: 2px;
+}
+
+.btn-login{
+    background:#0d6efd;
+    color:#fff;
+    font-weight:bold;
+}
+
+.btn-login:hover{
+    background:#0b5ed7;
+    color:#fff;
+}
+
+.google-btn{
+    border:1px solid #ddd;
+    background:#fff;
+}
+
+.footer{
+    text-align:center;
+    color:#fff;
+    font-size:14px;
+    margin-top:20px;
+}
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="login-card">
+
+<div class="text-center p-4">
+
+<img src="assets/images/logo.png" class="logo" alt="Logo" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=HC&background=0d6efd&color=fff';">
+
+<h3 class="mt-3">
+Health Care Appointment System
+</h3>
+
+<p class="text-muted">
+Powered by <strong>Deep Technologies</strong>
+</p>
+
+</div>
+
+<div class="p-4">
+
+<div id="login-alert" class="alert alert-danger d-none mb-3" role="alert"></div>
+
+<form id="pwd-form" action="dashboard.html" method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+Email Address
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fa fa-envelope"></i>
+
+</span>
+
+<input
+type="text"
+id="username"
+class="form-control"
+placeholder="Enter your email or username"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Password
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fa fa-lock"></i>
+
+</span>
+
+<input
+type="password"
+id="password"
+class="form-control"
+placeholder="Enter password"
+required>
+
+<button
+class="btn btn-outline-secondary"
+type="button"
+onclick="togglePasswordVisibility()">
+
+<i class="fa fa-eye" id="togglePasswordIcon"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+
+<div class="form-check">
+
+<input class="form-check-input" type="checkbox" id="remember-me">
+
+<label class="form-check-label" for="remember-me">
+
+Remember Me
+
+</label>
+
+</div>
+
+<a href="forgot-password.html">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-login btn-lg" type="submit">
+
+<i class="fa fa-right-to-bracket me-2"></i>
+
+Login
+
+</button>
+
+</div>
+
+<hr>
+
+<div class="d-grid mb-3">
+
+<button type="button" class="btn google-btn" onclick="mockGoogleOAuth()">
+
+<img
+src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+width="20"
+alt="Google logo">
+
+Sign in with Google
+
+</button>
+
+</div>
+
+<div class="text-center">
+
+Don't have an account?
+
+<a href="register.html">
+
+Register Now
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+© 2026 Health Care Appointment System
+
+<br>
+
+Powered by <strong>Deep Technologies</strong>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function togglePasswordVisibility() {
+        const pwdInput = document.getElementById('password');
+        const icon = document.getElementById('togglePasswordIcon');
+        if (pwdInput.type === 'password') {
+            pwdInput.type = 'text';
+            icon.className = 'fa fa-eye-slash';
+        } else {
+            pwdInput.type = 'password';
+            icon.className = 'fa fa-eye';
+        }
+    }
+
+    document.getElementById('pwd-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const identifier = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        const res = db.login(identifier, password, false);
+        const alertEl = document.getElementById('login-alert');
+        
+        if (res.success) {
+            const pending = sessionStorage.getItem('pending_hce_session');
+            if (pending) {
+                sessionStorage.setItem('hce_session', pending);
+                sessionStorage.removeItem('pending_hce_session');
+            }
+            window.location.href = 'dashboard.html';
+        } else {
+            alertEl.textContent = res.message;
+            alertEl.classList.remove('d-none');
+        }
+    });
+
+    function mockGoogleOAuth() {
+        const alertEl = document.getElementById('login-alert');
+        alertEl.className = 'alert alert-info';
+        alertEl.textContent = 'Connecting to Google SSO...';
+        alertEl.classList.remove('d-none');
+        
+        setTimeout(() => {
+            const users = db.get('users');
+            const user = users.find(u => u.username === 'john_doe');
+            if (user) {
+                const sessionData = {
+                    user_id: user.id,
+                    username: user.username,
+                    email: user.email,
+                    role: user.role,
+                    display_name: 'John Doe (Google SSO)',
+                    profile_id: 1
+                };
+                sessionStorage.setItem('hce_session', JSON.stringify(sessionData));
+                window.location.href = 'dashboard.html';
+            }
+        }, 1200);
+    }
+</script>
+
+</body>
+</html>
